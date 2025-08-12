@@ -1,0 +1,26 @@
+function d(price, type) {
+  const discounts = {
+    GOLD: 0.8,
+    SILVER: 0.9
+  };
+  
+  return price * (discounts[type] ?? 1);
+}
+
+function twoSumUnique(nums, target) {
+  const seen = new Set();       // angka yang sudah dilewati
+  const pairs = new Set();      // simpan pasangan unik dalam bentuk "a,b"
+
+  for (const x of nums) {
+    const y = target - x;
+    if (seen.has(y)) {
+      const a = Math.min(x, y);
+      const b = Math.max(x, y);
+      pairs.add(`${a},${b}`);   // hindari [1,5] dan [5,1] terhitung dua kali
+    }
+    seen.add(x);
+  }
+
+  // ubah kembali ke array pasangan angka
+  return Array.from(pairs, s => s.split(',').map(Number));
+}
